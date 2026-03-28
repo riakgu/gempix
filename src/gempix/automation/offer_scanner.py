@@ -10,14 +10,14 @@ from selenium.common.exceptions import (
 )
 from selenium.webdriver.common.by import By
 
-from gempix.config import Config
+from gempix import config
 
 logger = logging.getLogger(__name__)
 
 def is_correct_offer_url(url: str) -> bool:
     return bool(url) and "partner-eft-onboard" in url
 
-def extract_payment_link(driver: webdriver.Chrome, config: Config) -> Optional[str]:
+def extract_payment_link(driver: webdriver.Chrome) -> Optional[str]:
     all_links = driver.find_elements(By.TAG_NAME, "a")
 
     for link in all_links:
@@ -82,7 +82,7 @@ def extract_payment_link(driver: webdriver.Chrome, config: Config) -> Optional[s
 
     return None
 
-def navigate_google_one(driver: webdriver.Chrome, config: Config) -> Optional[str]:
+def navigate_google_one(driver: webdriver.Chrome) -> Optional[str]:
     for url in (config.GOOGLE_ONE_URL, config.GOOGLE_ONE_OFFERS_URL):
         try:
             logger.info("Navigating to %s", url)
@@ -101,7 +101,7 @@ def navigate_google_one(driver: webdriver.Chrome, config: Config) -> Optional[st
                 except NoSuchElementException:
                     continue
 
-            link = extract_payment_link(driver, config)
+            link = extract_payment_link(driver)
             if link:
                 return link
         except (TimeoutException, WebDriverException) as exc:

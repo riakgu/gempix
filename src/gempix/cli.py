@@ -1,20 +1,18 @@
 import sys
 import time
-from gempix.config import Config
-from gempix.device_simulator.constants import PIXEL_10_PRO_USER_AGENT
-from gempix.device_simulator.profile import DeviceProfile
+from gempix import config
+from gempix.device_simulator.factory import create_device_profile
 from gempix.automation.driver_factory import create_driver
 
 def main():
-    print("🚀 Starting Gempix Local Rewrite...")
-    config = Config()
+    print("🚀 Starting Gempix Local Rewrite with Advanced Spoofing...")
     
-    # Generate profile
-    profile = DeviceProfile(
-        imei="123456789012345", 
-        android_id="abc123def", 
-        user_agent=PIXEL_10_PRO_USER_AGENT
-    )
+    # Generate profile using advanced factory
+    print("⚙️ Generating mathematically valid Pixel 10 Pro profile...")
+    profile = create_device_profile()
+    
+    print(f"📱 Emulating: {profile.model} (Android {profile.android_version})")
+    print(f"   IMEI: {profile.imei} | Build: {profile.build_id}")
     
     print("⏳ Launching Chrome...")
     try:
@@ -30,7 +28,7 @@ def main():
         print("🔍 Scanning Google One for Gemini Pro offer...")
         from gempix.automation.offer_scanner import navigate_google_one
         
-        link = navigate_google_one(driver, config)
+        link = navigate_google_one(driver)
         if link:
             print(f"\n🎉 [SUCCESS] Promo Link Found:\n🔗 {link}\n")
         else:
