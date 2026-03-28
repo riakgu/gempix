@@ -27,11 +27,15 @@ def main():
         input("👉 Press ENTER to continue and scan for the offer...")
         print("==================================================\n")
         
-        print("🔍 Navigating to Google One to check for offer...")
-        driver.get(config.OFFER_URL)
-        time.sleep(5) # Delay to allow page load
+        print("🔍 Scanning Google One for Gemini Pro offer...")
+        from gempix.automation.offer_scanner import navigate_google_one
         
-        print("✅ Finished. (Scraping logic to be expanded). Check browser window.")
+        link = navigate_google_one(driver, config)
+        if link:
+            print(f"\n🎉 [SUCCESS] Promo Link Found:\n🔗 {link}\n")
+        else:
+            print("\n❌ [NOT ELIGIBLE] Could not find the Google One Gemini Pro offer link.")
+            
         input("Press ENTER to close driver and exit.")
         driver.quit()
     except Exception as e:
