@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+*.pyo
+.env
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# testing and dependencies
+.pytest_cache/
+uv.lock
+
+# IDE
+.idea/
+.vscode/
+
+# Logs
+*.log
+logs/
