@@ -88,6 +88,7 @@ WEBDRIVER_TIMEOUT = 30          # seconds – explicit wait
 IMPLICIT_WAIT = 10              # seconds
 PAGE_LOAD_TIMEOUT = 60          # seconds
 HEADLESS = False                 # set to False for local debugging with visible browser
+PROXY_SERVER = None              # e.g. "http://12.34.56.78:8080" or "socks5://12.34.56.78:1080"
 
 # ── Email validation ──────────────────────────────────────────────────────────
 # Leave empty to accept any valid email domain (Gmail + Google Workspace).

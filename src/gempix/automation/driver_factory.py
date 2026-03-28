@@ -56,6 +56,10 @@ def create_driver(profile: DeviceProfile) -> webdriver.Chrome:
     options.add_argument(f"--window-size={SPECS['width']},{SPECS['height']}")
     options.add_argument(f"--user-agent={profile.user_agent}")
 
+    if config.PROXY_SERVER:
+        options.add_argument(f"--proxy-server={config.PROXY_SERVER}")
+        logger.info(f"Routing browser traffic through proxy: {config.PROXY_SERVER}")
+
     options.add_argument("--disable-software-rasterizer")
     options.add_argument("--disable-features=VizDisplayCompositor")
     options.add_argument("--disable-crash-reporter")
