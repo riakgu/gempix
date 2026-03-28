@@ -8,42 +8,54 @@ from gempix.automation.driver_factory import create_driver
 def main():
     logging.basicConfig(
         level=getattr(logging, config.LOG_LEVEL, logging.INFO),
-        format=config.LOG_FORMAT
+        format=config.LOG_FORMAT,
+        force=True
     )
-    logger = logging.getLogger(__name__)
-    print("🚀 Starting Gempix Local Rewrite with Advanced Spoofing...")
+    logger = logging.getLogger("gempix")
     
-    # Generate profile using advanced factory
-    print("⚙️ Generating mathematically valid Pixel 10 Pro profile...")
+    logger.info("🚀 Starting Gempix Local Rewrite with Advanced Spoofing...")
+    
+    logger.info("⚙️ Generating mathematically valid Pixel 10 Pro profile...")
     profile = create_device_profile()
     
-    print(f"📱 Emulating: {profile.model} (Android {profile.android_version})")
-    print(f"   IMEI: {profile.imei} | Build: {profile.build_id}")
+    logger.info("📱 Emulating: %s (Android %s)", profile.model, profile.android_version)
+    logger.info("   IMEI: %s | Build: %s", profile.imei, profile.build_id)
     
-    print("⏳ Launching Chrome...")
+    logger.info("⏳ Launching Chrome...")
     try:
         driver = create_driver(profile)
         driver.get(config.SIGN_IN_URL)
         
-        print("\n" + "="*50)
-        print("🛑 ACTION REQUIRED: Please log in using the opened Chrome browser.")
-        print("Once you have successfully logged in, come back here.")
-        input("👉 Press ENTER to continue and scan for the offer...")
-        print("==================================================\n")
+        logger.info("=" * 50)
+        logger.info("🛑 ACTION REQUIRED: Please log in using the opened Chrome browser.")
+        logger.info("Auto-detecting successful login... Please complete all 2FA challenges.")
+        logger.info("=" * 50)
         
-        print("🔍 Scanning Google One for Gemini Pro offer...")
+        # Check URL loop instead of manual pause
+        while True:
+            try:
+                url = driver.current_url
+                if "myaccount.google.com" in url or "myactivity.google.com" in url or "accounts.google.com/ManageAccount" in url:
+                    logger.info("🔓 Successful login detected based on Google dashboard routing!")
+                    break
+                time.sleep(2)
+            except Exception:
+                time.sleep(2)
+        
+        logger.info("🔍 Scanning Google One for Gemini Pro offer...")
         from gempix.automation.offer_scanner import navigate_google_one
         
         link = navigate_google_one(driver)
         if link:
-            print(f"\n🎉 [SUCCESS] Promo Link Found:\n🔗 {link}\n")
+            logger.info("🎉 [SUCCESS] Promo Link Found: \n🔗 %s", link)
         else:
-            print("\n❌ [NOT ELIGIBLE] Could not find the Google One Gemini Pro offer link.")
+            logger.error("❌ [NOT ELIGIBLE] Could not find the Google One Gemini Pro offer link.")
             
-        input("Press ENTER to close driver and exit.")
+        input("👉 Press ENTER to close driver and exit...")
         driver.quit()
+        logger.info("Gracefully exited.")
     except Exception as e:
-        print(f"❌ Error: {e}")
+        logger.error("❌ Error: %s", e)
         sys.exit(1)
 
 if __name__ == "__main__":
