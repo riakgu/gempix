@@ -1,10 +1,16 @@
 import sys
 import time
+import logging
 from gempix import config
 from gempix.device_simulator.factory import create_device_profile
 from gempix.automation.driver_factory import create_driver
 
 def main():
+    logging.basicConfig(
+        level=getattr(logging, config.LOG_LEVEL, logging.INFO),
+        format=config.LOG_FORMAT
+    )
+    logger = logging.getLogger(__name__)
     print("🚀 Starting Gempix Local Rewrite with Advanced Spoofing...")
     
     # Generate profile using advanced factory
